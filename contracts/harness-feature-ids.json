@@ -1,0 +1,22 @@
+{
+  "schema": "qingyan.harness-feature-ids",
+  "version": 1,
+  "note": "Single shared contract for the core HarnessFeature ids. Rust (src-tauri/src/harness_features.rs) and TypeScript (src/harnessContracts.ts) both mirror this list and their tests compare against this file; add or rename ids here first. Vendor-specific feature ids stay adapter-private.",
+  "ids": [
+    "text",
+    "streaming",
+    "resume",
+    "usage",
+    "tools",
+    "attachments",
+    "history",
+    "service-tiers",
+    "cancellation.turn",
+    "cancellation.process-shutdown",
+    "process.trace",
+    "process.thinking",
+    "process.subagents",
+    "agents.control",
+    "session.title"
+  ]
+}
