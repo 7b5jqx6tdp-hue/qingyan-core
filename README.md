@@ -2,7 +2,7 @@
 
 青砚是一款 macOS 个人 AI 工作站，把项目会话、侧聊、交付文件和 AI 执行记录放在同一个工作区。本仓库公开其中的 TypeScript 核心模块。桌面测试版通过 GitHub Release 提供下载。
 
-[下载桌面测试版](https://github.com/7b5jqx6tdp-hue/qingyan-core/releases/tag/v0.58.0-alpha.1) · [快速开始](#快速开始) · [反馈问题](https://github.com/7b5jqx6tdp-hue/qingyan-core/issues)
+[下载桌面测试版](https://github.com/7b5jqx6tdp-hue/qingyan-core/releases/tag/v0.58.0-alpha.1) · [快速开始](#快速开始) · [架构纵览](docs/architecture.md) · [反馈问题](https://github.com/7b5jqx6tdp-hue/qingyan-core/issues)
 
 ## 界面示例
 
@@ -17,13 +17,18 @@
 
 </details>
 
-## 公开模块
+## 技术文档
 
-| 模块 | 作用 |
+| 文档 | 内容 |
 | --- | --- |
-| [Harness 契约](src/harnessContracts.ts) | 定义连接身份、执行能力、运行状态和权限策略。 |
-| [工作事件 v2](src/workEventsV2.ts) | 校验版本化事件并把执行过程投影为可回放记录。 |
-| [审批匹配](src/approvalMatching.ts) | 使用运行、Harness、连接和提供方标识关联审批。 |
+| [架构纵览](docs/architecture.md) | 桌面工作流、Harness 和 Core 的职责，以及一轮执行如何进入工作摘要。 |
+| [桌面工作台](docs/workstation.md) | 用一个虚构试玩项目串起项目、侧聊、引用、文件和工作摘要。 |
+| [Harness 契约](docs/modules/harness.md) | 连接身份、运行请求、能力声明、取消语义和额度快照。 |
+| [执行策略](docs/modules/execution-policy.md) | 工作模式、目录和审批设置的校验，以及原生策略标识。 |
+| [审批匹配](docs/modules/approvals.md) | 请求关联、同一运行的审批串行化，以及停止后的状态。 |
+| [工作事件与投影](docs/modules/work-events.md) | v2 事件如何解码、归并和投影，旧格式与实时帧各自怎样消费。 |
+| [模型、附件和用量类型](docs/modules/turn-data.md) | 随轮次传递的数据结构，以及缺省字段的含义。 |
+| [开发与验证](docs/development.md) | 从干净检出构建、执行示例、核对契约和手动验证桌面版。 |
 
 各运行时适配器保留自身的 Agent Loop。Core 提供共同的接口和事件语义。
 
